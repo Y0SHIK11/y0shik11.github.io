@@ -1,0 +1,67 @@
+/* ==========================================================================
+   DISEÑO INCLUSIVO Y LEGIBILIDAD BAJO LUZ SOLAR DIRECTA:
+   - Alto contraste (> 7:1 AAA entre texto negro #111111 y fondos beige #F5EFE6 / blanco)
+   - Separación generosa entre botones y textos para evitar toques accidentales
+   - Indicadores visuales claros de foco para teclado y lectores de pantalla
+   ========================================================================== */
+
+body {
+  font-size: 17px;            /* Tamaño base ampliado para lectura exterior */
+  line-height: 1.6;           /* Interlineado amplio para evitar fatiga visual */
+  letter-spacing: 0.015em;
+}
+
+/* Separación mínima garantizada entre botones y elementos interactivos */
+button, a, input, select {
+  min-height: 46px;           /* Área táctil mínima accesible (WCAG 2.5.5) */
+  font-size: 1rem;
+}
+
+.card-actions button,
+.nav-links button,
+.nav-links a,
+.segment-switcher button,
+.sub-nav-bar button {
+  margin: 2px;                /* Separación física adicional entre controles */
+}
+
+/* Foco visible de alto contraste para navegación con teclado o bajo reflejo solar */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 4px solid #111111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #F5EFE6;
+}
+
+/* Estados de accesibilidad de salones con doble codificación (color + icono + texto) */
+.acc-status {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.status-full {
+  background-color: #D8E8DF;
+  color: #111111;
+  border-left: 6px solid #1B4D3E;
+}
+
+.status-partial {
+  background-color: #FFF3CD;
+  color: #111111;
+  border-left: 6px solid #856404;
+}
+
+.status-maint {
+  background-color: #F8D7DA;
+  color: #111111;
+  border-left: 6px solid #842029;
+}
+
+/* Párrafos con ancho óptimo de lectura y separación clara */
+p {
+  max-width: 68ch;
+  margin-bottom: 4px;
+}
