@@ -1,281 +1,506 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoffeeTech | Bienvenido</title>
-    <!-- Conectamos el archivo CSS. -->
-    <link rel="stylesheet" href="css/estilos.css">
-    <link rel="stylesheet" href="css/he_pie.css">
-    <script src="js/menu.js" defer></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cultura a Mano — Actividades por Sede</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="inclusive.css" />
 </head>
 <body>
-    <a class="saltar" href="#contenido">Ir al contenido</a>
 
-    <!-- Cabecera: contiene el logo y el menú. -->
-    <header class="cabecera" id="inicio">
-        <div class="contenedor barra">
-            <!-- Poner logo aquí. Puedes reemplazar el texto por una imagen. -->
-            <a class="logo" href="#inicio" aria-label="CoffeeTech, ir al inicio">
-                <img src="imagenes/cafetera.png" alt="" width="42" height="42">
-                CoffeeTech</a>
-<!--Luego se va a cambiar la imagen del logo-->
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL (Navigation System) -->
+  <header class="navbar" role="banner">
+    <div class="nav-brand">
+      <span class="logo-mark" aria-hidden="true">CM</span>
+      <span class="logo-text">Cultura a Mano</span>
+    </div>
 
-    <button id="boton-menu" class="hamburguesa" type="button"
-            aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">
-    <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span id="texto-menu">Menú</span>
-        </button>
-        <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio" onclick="cambiarSegmento('participante')">Inicio</a>
+      <a href="#historial" onclick="irAHistorial()">Historial</a>
+      <button type="button" class="btn-outline" onclick="abrirModal('modal-ayuda')">
+        Ayuda y Reglas
+      </button>
+    </nav>
 
-            <!-- Menú horizontal con un submenú vertical. -->
-                <ul class="menu">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li>
-                        <!-- Al hacer clic se abre o cierra el submenú. -->
-                        <details id = "productos" class="desplegable">
-                            <summary>Productos</summary>
-                            <ul class="submenu">
-                                <li><a href="#galeria">Ver productos</a></li>
-                                <li><a href="#fila-superior">Cafe en grano</a></li>
-                                <li><a href="#fila-inferior">Accesorios</a></li>
-                            </ul>
-                        </details>
-                    </li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-            </nav>
+    <!-- Selector de los 3 Segmentos Objetivo (unidos en la misma web) -->
+    <div class="segment-switcher" role="tablist" aria-label="Cambiar vista de usuario">
+      <button class="seg-btn active" data-seg="participante" onclick="cambiarSegmento('participante')">
+        1. Participante
+      </button>
+      <button class="seg-btn" data-seg="admin" onclick="cambiarSegmento('admin')">
+        2. Admin. Sede
+      </button>
+      <button class="seg-btn" data-seg="grupo" onclick="cambiarSegmento('grupo')">
+        3. Grupo / Org.
+      </button>
+    </div>
+
+    <div class="nav-user">
+      <span class="user-icon" title="Perfil de usuario" aria-label="Icono de usuario">👤</span>
+      <button type="button" class="btn-accent" onclick="abrirModal('modal-ingreso')">
+        Ingresa
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL FLEX -->
+  <main class="main-container">
+
+    <!-- ===================================================================
+         SEGMENTO 1: PERSONA PARTICIPANTE
+         =================================================================== -->
+    <section id="seg-participante" class="segment-view active" aria-labelledby="title-s1">
+      <div class="section-header">
+        <h1 id="title-s1">Explora Actividades Culturales por Sede</h1>
+        <p class="subtitle">Información clara con distancias reales, estado en vivo e historial reconocido.</p>
+      </div>
+
+      <!-- Barra de Navegación de Categorías y Texto (Arquitectura de Información) -->
+      <div class="filter-bar" role="search">
+        <div class="filter-group">
+          <label for="busqueda-texto">Buscar actividad o sede:</label>
+          <input type="text" id="busqueda-texto" placeholder="Ej. Cerámica, Teatro, Sede Miraflores..." oninput="filtrarActividades()" />
         </div>
-    </header>
 
-    <!-- Cuerpo: cada sección agrupa contenido relacionado. -->
-    <main id="contenido">
-        <section class="presentacion">
-            <div class="contenedor">
-                <p class="etiqueta">Conoce acerca el café de especialidad</p>
-                <h1>Como un diminuto grano puede cambiar como vives</h1>
-                <p>Aprende, investiga, actualizate y compra.</p>
-                <a class="boton" href="#galeria">Explorar productos</a>
-            </div>
-        </section>
-
-                <section class="seccion" id="nosotros">
-            <div class="contenedor dos-columnas">
-                <div class="texto-nosotros">
-                    <p class="etiqueta">SOBRE NOSOTROS</p>
-                    <h2>Un hogar donde todo se trata del café</h2>
-                    <p>Somos un espacio dedicado a los amantes del café de especialidad.</p>
-                </div>
-                
-                <div class="video-nosotros">
-                    <iframe 
-                        class="video" 
-                        src="https://www.youtube.com/embed/Fwl0tnwuDFE" 
-                        title="A Day in the Life of a Coffee Roaster | ASMR 4K" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="seccion fondo-suave" id="galeria">
-            <div class="contenedor">
-                <p class="etiqueta">Nuestros productos</p>
-                <h2>Diversos productos</h2>
-                <p class="introduccion">Desde granos de café hasta accesorios.</p>
-
-                <!-- Primera fila: tres imágenes. -->
-                <div class="fila-galeria" id="fila-superior">
-                    <div class="tarjeta">
-                        <!-- Cambiar la ruta y el texto alternativo al usar otra imagen. -->
-                        <img src="imagenes\ThreeMonkeys-CafeGrano1.png" alt="Grano Cafe 1" width="400" height="600" loading="lazy">
-                        <div class="texto-tarjeta">
-                            <h3>Three Monkeys - Cuzco</h3>
-                            <p>Descubre el exclusivo café de especialidad Three Monkeys cultivado en Cusco. Un grano 100% arábica de origen ético que deleita tu paladar con vibrantes notas frutales, toques dulces y un aroma inigualable en cada taza.</p>
-                        </div>
-                    </div>
-                    <div class="tarjeta">
-                        <!-- Cambiar la ruta y el texto alternativo al usar otra imagen. -->
-                        <img src="imagenes\Candelaria-CafeGrano2.png" alt="Grano Cafe 2" width="400" height="600" loading="lazy">
-                        <div class="texto-tarjeta">
-                            <h3>Candelaria - Puno</h3>
-                            <p>Disfruta del vibrante café de especialidad Candelaria, cultivado en las alturas de Puno. Un grano excepcional que ofrece un balance perfecto, cuerpo sedoso y notas cautivadoras para una experiencia andina única.</p>
-                        </div>
-                    </div>
-                    <div class="tarjeta">
-                        <!-- Cambiar la ruta y el texto alternativo al usar otra imagen. -->
-                        <img src="imagenes\CafeFideria-CafeGrano3.png" alt="Grano Cafe 3" width="400" height="600" loading="lazy">
-                        <div class="texto-tarjeta">
-                            <h3>Fideria - Villa Rica</h3>
-                            <p>Saborea la tradición cafetalera con Fideria, proveniente de la reconocida selva central de Villa Rica. Un café de especialidad equilibrado, de aroma intenso y perfil en taza exquisito para tu día a día.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Segunda fila: tres imágenes. -->
-                <div class="fila-galeria" id="fila-inferior">
-                    <div class="tarjeta">
-                        <!-- Cambiar la ruta y el texto alternativo al usar otra imagen. -->
-                        <img src="imagenes\V60.png" alt="V60" width="400" height="600" loading="lazy">
-                        <div class="texto-tarjeta">
-                            <h3>Hario V60</h3>
-                            <p>Prepara tu café con precisión profesional usando el icónico método de goteo Hario V60. Su diseño cónico resalta la claridad, acidez y dulzor de tus granos de especialidad favoritos en cada extracción.</p>
-                        </div>
-                    </div>
-                    <div class="tarjeta">
-                        <!-- Cambiar la ruta y el texto alternativo al usar otra imagen. -->
-                        <img src="imagenes\Chemex.png" alt="Chemex" width="400" height="600" loading="lazy">
-                        <div class="texto-tarjeta">
-                            <h3>Chemex Classic Series 8-Cup</h3>
-                            <p>Extrae la taza más limpia y pura con la elegante cafetera Chemex de 8 tazas. Su clásico diseño de cristal con collar de madera combina arte y funcionalidad para compartir el mejor café filtrado.</p>
-                        </div>
-                    </div>
-                    <div class="tarjeta">
-                        <!-- Cambiar la ruta y el texto alternativo al usar otra imagen. -->
-                        <img src="imagenes\KINGrinderK6.png" alt="Molino" width="400" height="600" loading="lazy">
-                        <div class="texto-tarjeta">
-                            <h3>Molino de café KINGrinder K6</h3>
-                            <p>Maximiza el sabor de tus granos con la molienda precisa y uniforme del KINGrinder K6. Un molino manual robusto, con ajustes micrométricos, ideal tanto para un espresso perfecto como para filtrados.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--FAQ-->
-        <section class="seccion" id="faq">
-            <div class="contenedor">
-                <p class="etiqueta">Resolvemos tus dudas</p>
-                <h2>Preguntas Frecuentes</h2>
-                <div class="faq-contenedor">
-                    <details class="faq-item">
-                        <summary>¿Realizan envíos a todo el país?</summary>
-                        <p>Sí, enviamos nuestros granos de café y accesorios a nivel nacional. Los tiempos de entrega varían entre 2 a 4 días hábiles dependiendo de tu ubicación.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>¿Qué tipo de molienda recomiendan para la Chemex o V60?</summary>
-                        <p>Para métodos de filtrado manual, recomendamos una molienda media o media-gruesa para extraer correctamente todas las notas del café de especialidad.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>¿Tienen tienda física donde pueda ver los accesorios?</summary>
-                        <p>Por ahora operamos de forma 100% virtual, pero en cada ficha de producto incluimos especificaciones detalladas para guiar tu compra.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!--Formulario = Encuesta -->
-        <section class="seccion fondo-suave" id="encuesta">
-            <div class="contenedor">
-                <p class="etiqueta">Tu opinión nos ayuda a mejorar</p>
-                <h2>¿Qué te pareció CoffeeTech?</h2>
-                <p class="introduccion">Déjanos tus comentarios para seguir trayendo los mejores granos y accesorios.</p>
-                
-                <form action="#" method="get" class="formulario">
-                    <div class="grupo-form">
-                        <label>¿Fue fácil navegar por nuestro catálogo de productos?</label>
-                        <div class="opciones-radio">
-                            <input type="radio" id="facil-si" name="navegacion" value="si" checked>
-                            <label for="facil-si">Sí, fue muy intuitivo</label>
-                            
-                            <input type="radio" id="facil-no" name="navegacion" value="no">
-                            <label for="facil-no">No, me costó encontrar lo que buscaba</label>
-                        </div>
-                    </div>
-
-                    <div class="grupo-form">
-                        <label for="calificacion">Califica tu experiencia</label>
-                        <select id="calificacion" name="calificacion" required>
-                            <option value="">Selecciona una nota</option>
-                            <option value="5">5 - Excelente (Me encantó el café)</option>
-                            <option value="4">4 - Buena</option>
-                            <option value="3">3 - Regular</option>
-                            <option value="2">2 - Mala</option>
-                            <option value="1">1 - Pésima</option>
-                        </select>
-                    </div>
-
-                    <div class="grupo-form">
-                        <label for="comentarios">¿Alguna sugerencia de nuevo producto o región de café?</label>
-                        <textarea id="comentarios" name="comentarios" rows="3" placeholder="Por ejemplo: Me gustaría que traigan café de Cajamarca..."></textarea>
-                    </div>
-
-                    <div class="grupo-check">
-                        <div class="opciones-check">
-                            <input type="checkbox" id="terminos" name="terminos" value="valor1">
-                            <label for="terminos">Acepto los términos y condiciones</label>   
-                        </div>
-                    </div>
-
-                    <button type="submit" class="boton">Enviar respuestas</button>
-                </form>
-            </div>
-        </section>
-
-    </main>
-
-        <!-- PIE DE PAGINA -->
-
-    <section id="footer">
-      <footer class="footer">
-        <div class="footer-container">
-          <!-- Logo y nombre de sitio -->
-          <div class="footer-brand">
-            <img
-              src="https://imgs.search.brave.com/2o7RzqfBrDZ36rVqMa9KhObglX7K6tmnzUSO0Sdk67M/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tYXJr/ZXRpbmdwZXJ1LmJl/Z2xvYmFsLmJpei93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyNS8w/MS9sb2dvLXVwYy1w/bmctdHJhbnNwYXJl/bnRlLTEucG5n"
-              alt="Logo"
-              class="footer-logo"
-            />
-            <p>CoffeeTech</p>
-            <small>© 2026 Todos los derechos reservados</small>
-          </div>
-
-          <!-- Enlaces legales -->
-          <div class="footer-links">
-            <h4>Legal</h4>
-            <a href="documentos/politica_aip.pdf">Política de Privacidad</a>
-            <!-- Dentro de href llama a un documento pdf con la poltica-->
-            <a
-              href="https://www.godaddy.com/resources/es/recursos/como-definir-los-terminos-y-condiciones-y-la-politica-de-privacidad-de-tu-tienda-online" target="_blank"
-              >Términos y Condiciones</a
-            >
-            <!-- Dentro de href llama a un documento pdf con los terminos y condiciones-->
-            <a href="documentos/LeyProteccion.pdf" target="_self">Protección de Datos</a>
-          </div>
-
-          <!-- Redes sociales con íconos personalizados -->
-          <div class="footer-social">
-            <h4>Síguenos</h4>
-            <a href="#"
-              ><img
-                src="https://cdn-icons-png.flaticon.com/512/145/145802.png"
-                alt="Facebook"
-                class="social-icon"
-            /></a>
-            <a href="#"
-              ><img
-                src="https://cdn-icons-png.flaticon.com/512/145/145812.png"
-                alt="Instagram"
-                class="social-icon"
-            /></a>
-            <a href="#"
-              ><img
-                src="https://cdn-icons-png.flaticon.com/512/145/145807.png"
-                alt="LinkedIn"
-                class="social-icon"
-            /></a>
-            <a href="#"
-              ><img
-                src="https://cdn-icons-png.flaticon.com/512/145/145806.png"
-                alt="Twitter"
-                class="social-icon"
-            /></a>
-          </div>
+        <div class="filter-group">
+          <label for="filtro-sede">Sede:</label>
+          <select id="filtro-sede" onchange="filtrarActividades()">
+            <option value="todas">Todas las sedes</option>
+            <option value="Sede Centro">Sede Centro (Av. Nicolás de Piérola 450)</option>
+            <option value="Sede Barranco">Sede Barranco (Jr. Batalla de Junín 210)</option>
+            <option value="Sede Miraflores">Sede Miraflores (Calle Schell 340)</option>
+          </select>
         </div>
-      </footer>
+
+        <div class="filter-group">
+          <label for="filtro-categoria">Categoría:</label>
+          <select id="filtro-categoria" onchange="filtrarActividades()">
+            <option value="todas">Todas las categorías</option>
+            <option value="Artes Plásticas">Artes Plásticas</option>
+            <option value="Música y Danza">Música y Danza</option>
+            <option value="Literatura">Literatura</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- GRUPO 1: ACTIVIDADES EN VIVO / DISPONIBLES (Organizational Design) -->
+      <div class="group-block">
+        <div class="group-label">
+          <span class="badge-live">● EN VIVO / INSCRIPCIONES ABIERTAS</span>
+          <h2>Actividades Disponibles Ahora</h2>
+        </div>
+
+        <div class="cards-flex" id="lista-actividades">
+          <!-- Tarjeta 1 -->
+          <article class="card" data-sede="Sede Barranco" data-cat="Artes Plásticas" data-texto="taller de ceramica tradicional sede barranco">
+            <div class="card-top">
+              <span class="tag-sede">📍 Sede Barranco</span>
+              <!-- Nielsen: Reconocer antes que recordar -->
+              <span class="tag-recognized">✔ Ya asististe a esta sede</span>
+            </div>
+            <h3>Taller de Cerámica Tradicional</h3>
+            <p class="card-desc">Aprende modelado en arcilla roja con maestros artesanos locales.</p>
+
+            <!-- Nielsen: Relación con el mundo real (ubicación y cálculo de recorrido) -->
+            <div class="real-world-box">
+              <strong>🗺️ Ubicación y Recorrido:</strong> Jr. Batalla de Junín 210, Barranco.<br />
+              <span>🚶 A 12 min caminando (950 m) desde Estación Bulevar.</span>
+            </div>
+
+            <!-- Capacidad máxima y disponibilidad para X participantes -->
+            <div class="capacity-box">
+              <span>Capacidad máxima: <strong>20 personas</strong></span>
+              <span class="spots-ok">Disponibles: 6 cupos</span>
+            </div>
+
+            <!-- Interacción con video -->
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" onclick="abrirVideo('Taller de Cerámica Tradicional - Vista Previa del Salón')">
+                ▶ Ver video del taller
+              </button>
+              <button type="button" class="btn-accent" onclick="inscribirActividad('Taller de Cerámica Tradicional')">
+                Inscribirme
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2 -->
+          <article class="card" data-sede="Sede Centro" data-cat="Música y Danza" data-texto="cajon afroperuano y ritmo sede centro">
+            <div class="card-top">
+              <span class="tag-sede">📍 Sede Centro</span>
+              <span class="tag-recognized">✔ Inscrito anteriormente en este curso</span>
+            </div>
+            <h3>Cajón Afroperuano y Ritmo</h3>
+            <p class="card-desc">Sesión práctica de percusión en patio acústico al aire libre.</p>
+
+            <div class="real-world-box">
+              <strong>🗺️ Ubicación y Recorrido:</strong> Av. Nicolás de Piérola 450, Cercado.<br />
+              <span>🚌 A 8 min (600 m) desde Estación Colmena.</span>
+            </div>
+
+            <div class="capacity-box">
+              <span>Capacidad máxima: <strong>15 personas</strong></span>
+              <span class="spots-ok">Disponibles: 4 cupos</span>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" onclick="abrirVideo('Cajón Afroperuano - Muestra en Vivo')">
+                ▶ Ver video del taller
+              </button>
+              <button type="button" class="btn-accent" onclick="inscribirActividad('Cajón Afroperuano y Ritmo')">
+                Inscribirme
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3 -->
+          <article class="card" data-sede="Sede Miraflores" data-cat="Literatura" data-texto="club de lectura y cronica urbana sede miraflores">
+            <div class="card-top">
+              <span class="tag-sede">📍 Sede Miraflores</span>
+              <span class="tag-new">★ Primera vez en esta sede</span>
+            </div>
+            <h3>Club de Lectura y Crónica Urbana</h3>
+            <p class="card-desc">Conversatorio guiado sobre autores contemporáneos latinoamericanos.</p>
+
+            <div class="real-world-box">
+              <strong>🗺️ Ubicación y Recorrido:</strong> Calle Schell 340, Miraflores.<br />
+              <span>🚶 A 5 min caminando (400 m) desde Parque Kennedy.</span>
+            </div>
+
+            <div class="capacity-box">
+              <span>Capacidad máxima: <strong>25 personas</strong></span>
+              <span class="spots-ok">Disponibles: 11 cupos</span>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" onclick="abrirVideo('Club de Lectura - Recorrido por la Sala')">
+                ▶ Ver video del taller
+              </button>
+              <button type="button" class="btn-accent" onclick="inscribirActividad('Club de Lectura y Crónica Urbana')">
+                Inscribirme
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- GRUPO 2: HISTORIAL ANTERIOR DE PASADAS ACTIVIDADES (Organizational Design) -->
+      <div class="group-block" id="historial">
+        <div class="group-label">
+          <span class="badge-history">↺ HISTORIAL ANTERIOR</span>
+          <h2>Tus Actividades Pasadas (Reconocimiento Rápido)</h2>
+        </div>
+
+        <div class="cards-flex">
+          <article class="card card-history">
+            <div class="card-top">
+              <span class="tag-sede">📍 Sede Centro</span>
+              <span class="tag-done">Finalizado • 14 Oct 2026</span>
+            </div>
+            <h3>Introducción al Telar Andino</h3>
+            <p>Participaste en el Salón B (Planta Baja). Puedes volver a inscribirte con un clic sin llenar formularios de ubicación.</p>
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" onclick="abrirVideo('Resumen de tu sesión: Telar Andino')">
+                ▶ Ver video resumen
+              </button>
+              <button type="button" class="btn-outline" onclick="inscribirActividad('Introducción al Telar Andino (Edición Noviembre)')">
+                Repetir actividad
+              </button>
+            </div>
+          </article>
+
+          <article class="card card-history">
+            <div class="card-top">
+              <span class="tag-sede">📍 Sede Barranco</span>
+              <span class="tag-done">Finalizado • 02 Sep 2026</span>
+            </div>
+            <h3>Acuarela Paisajista</h3>
+            <p>Asististe en la Terraza Jardín. Ubicación guardada en tus rutas frecuentes.</p>
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" onclick="abrirVideo('Galería en video: Acuarela Paisajista')">
+                ▶ Ver video resumen
+              </button>
+              <button type="button" class="btn-outline" onclick="inscribirActividad('Acuarela Paisajista Nivel 2')">
+                Repetir actividad
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
+
+    <!-- ===================================================================
+         SEGMENTO 2: ADMINISTRADOR DE SEDE
+         =================================================================== -->
+    <section id="seg-admin" class="segment-view" aria-labelledby="title-s2">
+      <div class="section-header">
+        <h1 id="title-s2">Panel de Administrador de Sede — Gestión de Salones</h1>
+        <p class="subtitle">Busca entre los salones de la sede, verifica capacidad y actualiza su estado de accesibilidad.</p>
+      </div>
+
+      <!-- Navigation System S2: Entre cada salón de la sede -->
+      <div class="sub-nav-bar" aria-label="Navegación entre salones">
+        <span class="sub-nav-title">Salones de la Sede:</span>
+        <button type="button" class="pill-btn active" onclick="filtrarSalones('todos', this)">Todos los salones</button>
+        <button type="button" class="pill-btn" onclick="filtrarSalones('Salón A - Patio Central', this)">Salón A - Patio Central</button>
+        <button type="button" class="pill-btn" onclick="filtrarSalones('Salón B - Taller Norte', this)">Salón B - Taller Norte</button>
+        <button type="button" class="pill-btn" onclick="filtrarSalones('Salón C - Auditorio', this)">Salón C - Auditorio</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="buscar-salon">Buscar salón o característica:</label>
+          <input type="text" id="buscar-salon" placeholder="Ej. Rampa, Salón B, planta baja..." oninput="buscarSalonTexto()" />
+        </div>
+      </div>
+
+      <!-- Labeling: Separación y nombre de cada salón -->
+      <div class="cards-flex" id="lista-salones">
+        <!-- Salón 1 -->
+        <article class="card salon-card" data-nombre="Salón A - Patio Central" data-info="salon a patio central rampa planta baja audio">
+          <div class="card-top">
+            <span class="salon-label">SALÓN A • PLANTA BAJA</span>
+            <span class="badge-live">EN USO AHORA</span>
+          </div>
+          <h3>Salón A - Patio Central</h3>
+          <p><strong>Capacidad máxima:</strong> 30 personas | <strong>Ubicación:</strong> Acceso directo desde calle.</p>
+
+          <div class="accessibility-panel">
+            <p class="acc-title">Estado de Accesibilidad Actual:</p>
+            <p id="estado-acc-1" class="acc-status status-full">♿ Totalmente Accesible (Rampa + Baño adaptado + Señalética Braille)</p>
+
+            <label for="select-acc-1">Cambiar accesibilidad del salón:</label>
+            <select id="select-acc-1" onchange="cambiarAccesibilidad(1, this.value)">
+              <option value="full" selected>♿ Totalmente Accesible (Rampa + Braille)</option>
+              <option value="partial">⚠️ Accesibilidad Parcial (Solo planta baja, sin bucle magnético)</option>
+              <option value="maint">🚧 En Mantenimiento de Acceso (Temporalmente no apto silla de ruedas)</option>
+            </select>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn-secondary" onclick="abrirVideo('Inspección en video: Rampas y accesos Salón A')">
+              ▶ Video de accesos del salón
+            </button>
+          </div>
+        </article>
+
+        <!-- Salón 2 -->
+        <article class="card salon-card" data-nombre="Salón B - Taller Norte" data-info="salon b taller norte segundo piso escalera">
+          <div class="card-top">
+            <span class="salon-label">SALÓN B • SEGUNDO NIVEL</span>
+            <span class="badge-history">DISPONIBLE</span>
+          </div>
+          <h3>Salón B - Taller Norte</h3>
+          <p><strong>Capacidad máxima:</strong> 18 personas | <strong>Ubicación:</strong> Ala norte, iluminación natural.</p>
+
+          <div class="accessibility-panel">
+            <p class="acc-title">Estado de Accesibilidad Actual:</p>
+            <p id="estado-acc-2" class="acc-status status-partial">⚠️ Accesibilidad Parcial (Acceso por plataforma elevadora)</p>
+
+            <label for="select-acc-2">Cambiar accesibilidad del salón:</label>
+            <select id="select-acc-2" onchange="cambiarAccesibilidad(2, this.value)">
+              <option value="full">♿ Totalmente Accesible (Rampa + Braille)</option>
+              <option value="partial" selected>⚠️ Accesibilidad Parcial (Acceso por plataforma elevadora)</option>
+              <option value="maint">🚧 En Mantenimiento de Acceso (Temporalmente no apto silla de ruedas)</option>
+            </select>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn-secondary" onclick="abrirVideo('Inspección en video: Plataforma elevadora Salón B')">
+              ▶ Video de accesos del salón
+            </button>
+          </div>
+        </article>
+
+        <!-- Salón 3 -->
+        <article class="card salon-card" data-nombre="Salón C - Auditorio" data-info="salon c auditorio subtitulos lengua de senas">
+          <div class="card-top">
+            <span class="salon-label">SALÓN C • AUDITORIO</span>
+            <span class="badge-live">PRÓXIMA SESIÓN 16:00</span>
+          </div>
+          <h3>Salón C - Auditorio</h3>
+          <p><strong>Capacidad máxima:</strong> 50 personas | <strong>Ubicación:</strong> Pabellón acústico.</p>
+
+          <div class="accessibility-panel">
+            <p class="acc-title">Estado de Accesibilidad Actual:</p>
+            <p id="estado-acc-3" class="acc-status status-full">♿ Totalmente Accesible (Espacio reservado + Intérprete LSA)</p>
+
+            <label for="select-acc-3">Cambiar accesibilidad del salón:</label>
+            <select id="select-acc-3" onchange="cambiarAccesibilidad(3, this.value)">
+              <option value="full" selected>♿ Totalmente Accesible (Espacio reservado + Intérprete LSA)</option>
+              <option value="partial">⚠️ Accesibilidad Parcial (Solo acceso frontal)</option>
+              <option value="maint">🚧 En Mantenimiento de Acceso (Temporalmente cerrado)</option>
+            </select>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn-secondary" onclick="abrirVideo('Inspección en video: Auditorio Salón C')">
+              ▶ Video de accesos del salón
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEGMENTO 3: GRUPO U ORGANIZACIÓN PARTICIPANTE
+         =================================================================== -->
+    <section id="seg-grupo" class="segment-view" aria-labelledby="title-s3">
+      <div class="section-header">
+        <h1 id="title-s3">Reserva Grupal y División de Pago Per Cápita</h1>
+        <p class="subtitle">Selecciona la actividad para tu organización, verifica si entran todos tus participantes y comparte el enlace de pago.</p>
+      </div>
+
+      <!-- Navigation System S3: Entre cada actividad posible de grupo -->
+      <div class="sub-nav-bar" aria-label="Actividades disponibles para grupos">
+        <span class="sub-nav-title">Actividades Grupales:</span>
+        <button type="button" class="pill-btn active" onclick="seleccionarActividadGrupo('Ruta Murales de Barranco', 450, 25, 'Sede Barranco - Punto de encuentro Plaza', this)">
+          Ruta Murales (Max. 25)
+        </button>
+        <button type="button" class="pill-btn" onclick="seleccionarActividadGrupo('Taller Privado de Cerámica', 600, 15, 'Sede Centro - Salón A', this)">
+          Taller Cerámica (Max. 15)
+        </button>
+        <button type="button" class="pill-btn" onclick="seleccionarActividadGrupo('Ensamble de Percusión', 520, 20, 'Sede Miraflores - Patio', this)">
+          Ensamble Percusión (Max. 20)
+        </button>
+      </div>
+
+      <!-- Contenedor Flex de Resumen de Actividad + Ventana de Pago -->
+      <div class="group-checkout-flex">
+        <!-- Columna Izquierda: Detalles de la actividad y validación de capacidad -->
+        <div class="checkout-details card">
+          <span class="salon-label">ACTIVIDAD SELECCIONADA PARA GRUPO</span>
+          <h2 id="grupo-act-titulo">Ruta Murales de Barranco</h2>
+          <p id="grupo-act-lugar">📍 Sede Barranco - Punto de encuentro Plaza</p>
+
+          <div class="capacity-checker">
+            <label for="num-participantes"><strong>¿Cuántos participantes son en tu grupo? (X participantes):</strong></label>
+            <input type="number" id="num-participantes" min="2" max="50" value="10" oninput="calcularPerCapita()" />
+
+            <div id="mensaje-capacidad" class="cap-alert cap-ok">
+              ✔ ¡Sí se puede! Capacidad máxima: 25 personas. Quedan 15 cupos libres para tu grupo.
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn-secondary" onclick="abrirVideo('Video informativo para grupos y organizaciones')">
+              ▶ Ver video de experiencia grupal
+            </button>
+            <button type="button" class="btn-outline" onclick="abrirModal('modal-ayuda')">
+              📄 Ver reglas y política de reembolso
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Ventana de Pago y División Per Cápita (Labeling) -->
+        <div class="payment-window card">
+          <span class="salon-label">VENTANA DE PAGO Y DIVISIÓN</span>
+          <h2>Resumen de Totales</h2>
+
+          <div class="price-row">
+            <span>Tarifa base grupal + materiales:</span>
+            <strong id="precio-total-texto">S/ 450.00</strong>
+          </div>
+          <div class="price-row">
+            <span>Cantidad de participantes:</span>
+            <strong id="cant-part-texto">10 personas</strong>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- DIVISIÓN PER CÁPITA ABAJO DE LOS TOTALES -->
+          <div class="per-capita-box">
+            <span class="per-capita-label">DIVISIÓN PER CÁPITA (Monto por persona):</span>
+            <div class="per-capita-amount" id="monto-per-capita">S/ 45.00</div>
+            <p class="per-capita-note">Cada integrante paga su parte exacta para asegurar su cupo en la sede.</p>
+          </div>
+
+          <!-- BOTÓN PARA COMPARTIR E INTEGRAR PARTICIPANTES -->
+          <div class="share-actions">
+            <button type="button" class="btn-accent btn-full" onclick="compartirInvitacion()">
+              🔗 Compartir enlace de pago y asegurar invitación
+            </button>
+            <p id="share-feedback" class="share-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER CON TÉRMINOS, CONDICIONES, AYUDA Y REDES SOCIALES -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-col">
+      <strong>Cultura a Mano</strong>
+      <p>Acceso cultural abierto, inclusivo y cercano en cada sede.</p>
+    </div>
+    <div class="footer-col">
+      <a href="#terminos" onclick="abrirModal('modal-ayuda')">Términos y Condiciones</a>
+      <a href="#reembolso" onclick="abrirModal('modal-ayuda')">Política de Reembolso y Reglas</a>
+    </div>
+    <div class="footer-col social-links">
+      <span>Síguenos:</span>
+      <a href="#instagram" aria-label="Instagram de Cultura a Mano">Instagram</a>
+      <a href="#facebook" aria-label="Facebook de Cultura a Mano">Facebook</a>
+      <a href="#youtube" aria-label="YouTube de Cultura a Mano">YouTube</a>
+    </div>
+  </footer>
+
+  <!-- MODAL DE VIDEO INTERACTIVO -->
+  <div id="modal-video" class="modal" role="dialog" aria-modal="true" aria-labelledby="video-titulo">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="video-titulo">Vista Previa en Video</h3>
+        <button type="button" class="close-btn" onclick="cerrarModal('modal-video')" aria-label="Cerrar video">✕</button>
+      </div>
+      <div class="video-player-sim">
+        <div class="video-screen">
+          <p class="video-badge">▶ REPRODUCIENDO VISTA PREVIA ACCESIBLE (CON SUBTÍTULOS)</p>
+          <p id="video-subtitulo" class="video-captions">[Subtítulos activados]: Bienvenidos a la sede. El espacio cuenta con iluminación natural, mesas amplias y acceso sin desniveles.</p>
+        </div>
+      </div>
+      <button type="button" class="btn-accent" onclick="cerrarModal('modal-video')">Cerrar reproductor</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE AYUDA Y DOCUMENTACIÓN (Nielsen: Ayuda y documentación) -->
+  <div id="modal-ayuda" class="modal" role="dialog" aria-modal="true" aria-labelledby="ayuda-titulo">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="ayuda-titulo">Ayuda, Reglas de Espacio y Reembolsos</h3>
+        <button type="button" class="close-btn" onclick="cerrarModal('modal-ayuda')" aria-label="Cerrar ayuda">✕</button>
+      </div>
+      <div class="help-body">
+        <h4>1. Términos y Condiciones de Reembolso</h4>
+        <p>Puedes cancelar tu inscripción hasta <strong>24 horas antes</strong> del inicio de la actividad con reembolso del 100%. En reservas grupales, si un integrante no puede asistir, puede transferir su enlace de invitación a otra persona sin costo adicional.</p>
+        <h4>2. Facilitación de Actividades</h4>
+        <p>Todos los materiales básicos están incluidos en la sede. Si requieres apoyo de accesibilidad (intérprete, mobiliario adaptado o ingreso asistido), indícalo al confirmar.</p>
+        <h4>3. Uso del Espacio y Reglas</h4>
+        <p>Llega 10 minutos antes para validar tu ingreso. Respeta los aforos máximos de cada salón para garantizar la comodidad y seguridad de todos.</p>
+      </div>
+      <button type="button" class="btn-accent" onclick="cerrarModal('modal-ayuda')">Entendido</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE INGRESO -->
+  <div id="modal-ingreso" class="modal" role="dialog" aria-modal="true" aria-labelledby="ingreso-titulo">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="ingreso-titulo">Ingresa a Cultura a Mano</h3>
+        <button type="button" class="close-btn" onclick="cerrarModal('modal-ingreso')" aria-label="Cerrar ingreso">✕</button>
+      </div>
+      <form onsubmit="simularIngreso(event)" class="login-form">
+        <label for="correo-user">Correo electrónico:</label>
+        <input type="email" id="correo-user" required placeholder="tu.correo@ejemplo.com" />
+        <label for="pass-user">Contraseña:</label>
+        <input type="password" id="pass-user" required placeholder="••••••••" />
+        <button type="submit" class="btn-accent btn-full">Iniciar Sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
